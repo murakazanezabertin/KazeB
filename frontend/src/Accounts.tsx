@@ -12,7 +12,7 @@ import {
   type FavoriteData,
   type HomepageData,
 } from "./api/client";
-
+import { useTranslation } from "./LanguageContext";
 type CommonLabels = HomepageData["labels"];
 type Copy = AuthUiData["labels"];
 
@@ -283,6 +283,7 @@ function ResendVerificationPage({ copy }: { copy: Copy }) {
 }
 
 function VerifyCodePage({ copy }: { copy: Copy }) {
+  const { t } = useTranslation();
   const [error, setError] = useState<unknown>(null);
   const [message, setMessage] = useState("");
 
@@ -305,13 +306,13 @@ function VerifyCodePage({ copy }: { copy: Copy }) {
   }
 
   return (
-    <AuthFrame title={copy.verify_status || "Emeza imeli"} footer={<a href="/accounts/verify/resend/">{copy.resend_verification}</a>}>
+    <AuthFrame title={copy.verify_status || t("verify_status")} footer={<a href="/accounts/verify/resend/">{copy.resend_verification}</a>}>
       {message && <div className="alert alert-success" role="status">{message}</div>}
       <ApiErrorMessage error={error} />
       <form onSubmit={(event) => void submit(event)}>
         <TextField
           name="code"
-          label={copy.verify_status || "Kode ya 6 inyuguti"}
+          label={copy.verify_status || t("verify_code_label")}
           type="text"
           required
           autoComplete="one-time-code"
@@ -320,7 +321,7 @@ function VerifyCodePage({ copy }: { copy: Copy }) {
           maxLength={6}
           error={error}
         />
-        <button className="btn btn-brand w-100" type="submit">{copy.verify_status || "Emeza"}</button>
+        <button className="btn btn-brand w-100" type="submit">{copy.verify_status || t("verify_button")}</button>
       </form>
       <p className="mt-3 text-center small">
         <a href="/accounts/verify/resend/">{copy.resend_verification}</a>

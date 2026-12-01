@@ -152,7 +152,7 @@ function ListingBrowse({ labels }: { labels: Labels }) {
       })
       .catch((loadError: unknown) => {
         if (active) {
-          setError(loadError instanceof Error ? loadError.message : "Unable to load listings.");
+          setError(loadError instanceof Error ? loadError.message : labels.error_load_listings);
         }
       });
     return () => {
@@ -261,7 +261,7 @@ function ListingDetail({
       })
       .catch((loadError: unknown) => {
         if (active) {
-          setError(loadError instanceof Error ? loadError.message : "Unable to load this listing.");
+          setError(loadError instanceof Error ? loadError.message : labels.error_load_listing);
         }
       });
     return () => {
@@ -307,7 +307,7 @@ function ListingDetail({
       setIsFavorited(response.is_favorited);
     } catch (toggleError) {
       setIsFavorited(previous);
-      setError(toggleError instanceof Error ? toggleError.message : "Unable to update favourites.");
+      setError(toggleError instanceof Error ? toggleError.message : labels.error_update_favorites);
     }
   }
 
@@ -468,7 +468,7 @@ function SellerProfile({ labels, isAuthenticated }: { labels: Labels; isAuthenti
       })
       .catch((loadError: unknown) => {
         if (active) {
-          setError(loadError instanceof Error ? loadError.message : "Unable to load this seller.");
+          setError(loadError instanceof Error ? loadError.message : labels.error_load_seller);
         }
       });
     return () => {

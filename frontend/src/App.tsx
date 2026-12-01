@@ -8,7 +8,7 @@ import {
   toggleFavorite,
   type HomepageData,
 } from "./api/client";
-import { useLanguage } from "./LanguageContext";
+import { useTranslation } from "./LanguageContext";
 import AdminDashboard from "./AdminDashboard";
 import AccountPages from "./Accounts";
 import Marketplace from "./Marketplace";
@@ -70,7 +70,7 @@ function App() {
   const [pendingFavoriteIds, setPendingFavoriteIds] = useState<Set<number>>(() => new Set());
   const [favoriteError, setFavoriteError] = useState("");
 
-  const { language, labels, setLanguage, setPageLabels } = useLanguage();
+  const { language, labels, t, setLanguage } = useTranslation();
 
   async function loadHomepage() {
     setError("");
@@ -82,11 +82,6 @@ function App() {
       setError(loadError instanceof Error ? loadError.message : "Unable to load KazeB.");
     }
   }
-
-  useEffect(() => {
-    if (!homepage) return;
-    setPageLabels(homepage.language, homepage.labels);
-  }, [homepage, setPageLabels]);
 
   useEffect(() => {
     if (pathname === "/admin-dashboard/") return;
@@ -272,7 +267,7 @@ function App() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
             <input type="hidden" name="csrfmiddlewaretoken" value={csrfToken} />
             <input type="hidden" name="next" value={window.location.pathname + window.location.search} />
-            <select name="language" value={language} aria-label={labels.change_language} className="language-select" onChange={(event) => { event.preventDefault(); void setLanguage(event.currentTarget.value as HomepageData["language"]); }}>
+            <select name="language" value={language} aria-label={t("change_language")} className="language-select" onChange={(event) => { event.preventDefault(); void setLanguage(event.currentTarget.value as HomepageData["language"]); }}>
               <option value="rw">Kinya</option>
               <option value="en">EN</option>
               <option value="fr">FR</option>
@@ -295,15 +290,15 @@ function App() {
           </button>
         </div>
         <nav className="mobile-drawer-nav">
-          <a href="/" onClick={() => setDrawerOpen(false)}>Ahabanza</a>
-          <a href="/accounts/profile/" onClick={() => setDrawerOpen(false)}>Konti yanjye</a>
-          <a href="/about/" onClick={() => setDrawerOpen(false)}>Uko bikora</a>
-          <a href="/faq/" onClick={() => setDrawerOpen(false)}>Ibibazo bikunze kubazwa</a>
-          <a href="/terms/" onClick={() => setDrawerOpen(false)}>Ibanza n'Amabwiriza</a>
+          <a href="/" onClick={() => setDrawerOpen(false)}>{t("drawer_home")}</a>
+          <a href="/accounts/profile/" onClick={() => setDrawerOpen(false)}>{t("drawer_profile")}</a>
+          <a href="/about/" onClick={() => setDrawerOpen(false)}>{t("drawer_about")}</a>
+          <a href="/faq/" onClick={() => setDrawerOpen(false)}>{t("drawer_faq")}</a>
+          <a href="/terms/" onClick={() => setDrawerOpen(false)}>{t("drawer_terms")}</a>
         </nav>
         {!user.is_authenticated && (
           <div className="mobile-drawer-footer">
-            <a className="btn btn-white-orange w-100" href="/accounts/login/" onClick={() => setDrawerOpen(false)}>Injira</a>
+            <a className="btn btn-white-orange w-100" href="/accounts/login/" onClick={() => setDrawerOpen(false)}>{t("drawer_login")}</a>
           </div>
         )}
       </aside>
@@ -320,8 +315,8 @@ function App() {
 
           {!isHomepage && (
             <SearchForm
-              search={labels.search}
-              placeholder={labels.search_placeholder}
+              search={t("search")}
+              placeholder={t("search_placeholder")}
               className="nav-search-box order-lg-0 flex-grow-1 mx-lg-3 my-2 my-lg-0"
             />
           )}
@@ -343,14 +338,14 @@ function App() {
                 <a
                   className={`nav-link${isHomepage ? " is-active" : ""}`}
                   href="/"
-                  title={labels.home}
+                  title={t("home")}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> {labels.home}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> {t("home")}
                 </a>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="/listings/add/" title={labels.add_listing}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M12 8v8M8 12h8"/></svg> {labels.add_listing}
+                <a className="nav-link" href="/listings/add/" title={t("add_listing")}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M12 8v8M8 12h8"/></svg> {t("add_listing")}
                 </a>
               </li>
               {user.is_authenticated && (
@@ -359,18 +354,18 @@ function App() {
                     <a
                       className={`nav-link${isDashboard ? " is-active" : ""}`}
                       href="/listings/dashboard/"
-                      title={labels.my_account}
+                      title={t("my_account")}
                     >
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg> {labels.my_account}
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg> {t("my_account")}
                     </a>
                   </li>
                   <li className="nav-item">
                     <a
                       className="nav-link position-relative"
                       href="/messages/"
-                      title={labels.messages}
+                      title={t("messages")}
                     >
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> {labels.messages}
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> {t("messages")}
                       {user.unread_message_count > 0 && (
                         <span className="unread-badge">{user.unread_message_count}</span>
                       )}
@@ -399,8 +394,8 @@ function App() {
                     name="language"
                     className="form-select form-select-sm language-select"
                     value={language}
-                    title={labels.change_language}
-                    aria-label={labels.change_language}
+                    title={t("change_language")}
+                    aria-label={t("change_language")}
                     onChange={(event) => { event.preventDefault(); void setLanguage(event.currentTarget.value as HomepageData["language"]); }}
                   >
                     <option value="rw">Kinya</option>
@@ -416,15 +411,15 @@ function App() {
                       className={`nav-link${pathname === "/accounts/profile/" ? " is-active" : ""}`}
                       href="/accounts/profile/"
                     >
-                      {labels.account}
+                      {t("account")}
                     </a>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link" href="/listings/favorites/">{labels.favorites}</a>
+                    <a className="nav-link" href="/listings/favorites/">{t("favorites")}</a>
                   </li>
                   <li className="nav-item">
                     <button className="btn btn-sm btn-outline-brand" type="button" onClick={() => void handleLogout()}>
-                      {labels.sign_out}
+                      {t("sign_out")}
                     </button>
                   </li>
                 </>
@@ -432,12 +427,12 @@ function App() {
                 <>
                   <li className="nav-item">
                     <a className="btn btn-sm btn-outline-brand" href="/accounts/login/">
-                      {labels.login}
+                      {t("login")}
                     </a>
                   </li>
                   <li className="nav-item">
                     <a className="btn btn-sm btn-brand" href="/accounts/register/">
-                      {labels.register}
+                      {t("register")}
                     </a>
                   </li>
                 </>
@@ -450,14 +445,14 @@ function App() {
       {isHomepage ? (
       <main className="container-fluid pt-4 pb-4 kazeb-homepage-content">
         <h1 className="kazeb-welcome-title">
-          {labels.welcome_prefix} <span className="kazeb-logo-black">Kaze</span>
+          {t("welcome_prefix")} <span className="kazeb-logo-black">Kaze</span>
           <span className="kazeb-logo-orange">B</span>!
         </h1>
-        <p className="kazeb-welcome-tagline">Ikiraro gihuza abaguzi n'abagurisha</p>
+        <p className="kazeb-welcome-tagline">{t("footer_tagline")}</p>
         <div className="homepage-search">
           <SearchForm
-            search={labels.search}
-            placeholder={labels.search_placeholder}
+            search={t("search")}
+            placeholder={t("search_placeholder")}
             className="nav-search-box homepage-search-form"
           />
         </div>
@@ -465,22 +460,22 @@ function App() {
           <div className="kazeb-hero-inner">
             <div className="kazeb-hero-content">
               <h2 className="kazeb-hero-title">
-                {labels.hero_title_line_1}
+                {t("hero_title_line_1")}
                 <br />
-                {labels.hero_title_line_2}
+                {t("hero_title_line_2")}
                 <br />
-                {labels.hero_title_line_3}
+                {t("hero_title_line_3")}
                 <br />
-                {labels.hero_title_line_4}
+                {t("hero_title_line_4")}
                 <br />
-                {labels.hero_title_line_5}
+                {t("hero_title_line_5")}
               </h2>
               <div className="kazeb-hero-actions">
                 <a href="/listings/add/" className="btn btn-brand kazeb-hero-primary">
-                  {labels.hero_buyer_cta}
+                  {t("hero_buyer_cta")}
                 </a>
                 <a href="#categories" className="btn btn-outline-brand kazeb-hero-secondary">
-                  {labels.hero_seller_cta}
+                  {t("hero_seller_cta")}
                 </a>
               </div>
             </div>
@@ -525,7 +520,7 @@ function App() {
             homepage.recent_listings.length > 0 ? " mb-5" : ""
           }`}
         >
-          <h2 className="find-by-category">{labels.categories}</h2>
+          <h2 className="find-by-category">{t("categories")}</h2>
           {homepage.categories.length > 0 ? (
             <div className="homepage-category-grid">
               {homepage.categories.map((category) => (
@@ -546,14 +541,14 @@ function App() {
               ))}
             </div>
           ) : (
-            <p className="text-muted mt-3">{labels.empty_categories}</p>
+            <p className="text-muted mt-3">{t("empty_categories")}</p>
           )}
         </section>
 
         {homepage.recent_listings.length > 0 && (
           <section aria-labelledby="recent-listings-title">
             <h2 className="h4 mb-3" id="recent-listings-title">
-              {labels.recent_listings}
+              {t("recent_listings")}
             </h2>
             <div className="homepage-product-grid">
               {homepage.recent_listings.map((listing) => (
@@ -581,7 +576,7 @@ function App() {
                           />
                         ) : null}
                         <div className="listing-card-img listing-card-img-placeholder" style={{ display: listing.image ? "none" : "flex" }}>
-                          {labels.empty_image}
+                          {t("empty_image")}
                         </div>
                       </a>
                       <button
@@ -589,8 +584,8 @@ function App() {
                         className={`homepage-favorite-btn${favoriteIds.has(listing.id) ? " is-favorited" : ""}`}
                         aria-label={
                           favoriteIds.has(listing.id)
-                            ? labels.saved_favorite
-                            : labels.save_favorite
+                            ? t("saved_favorite")
+                            : t("save_favorite")
                         }
                         aria-pressed={favoriteIds.has(listing.id)}
                         disabled={
@@ -655,23 +650,20 @@ function App() {
           </section>
         )}
       </main>
-      ) : isAccountPage(pathname) ? (
-        <AccountPages pathname={pathname} common={labels} />
-      ) : isDashboard ? (
-        <SellerDashboard language={homepage.language} />
-      ) : pathname === "/listings/add/" ? (
-        <SellerListingCreate language={homepage.language} />
-      ) : /^\/listings\/\d+\/edit\/?$/.test(pathname) ? (
-        <SellerListingEdit
-          listingId={Number(pathname.match(/^\/listings\/(\d+)\/edit\/?$/)?.[1])}
-          language={homepage.language}
-        />
-      ) : (
-        <Marketplace
-          labels={labels}
-          isAuthenticated={user.is_authenticated}
-        />
-      )}
+    ) : isAccountPage(pathname) ? (
+      <AccountPages pathname={pathname} common={labels as HomepageData["labels"]} />
+    ) : isDashboard ? (
+      <SellerDashboard language={homepage.language} />
+    ) : pathname === "/listings/add/" ? (
+      <SellerListingCreate language={homepage.language} />
+    ) : /^\/listings\/\d+\/edit\/?$/.test(pathname) ? (
+      <SellerListingEdit
+        listingId={Number(pathname.match(/^\/listings\/(\d+)\/edit\/?$/)?.[1])}
+        language={homepage.language}
+      />
+    ) : (
+      <Marketplace labels={labels as HomepageData["labels"]} isAuthenticated={user.is_authenticated} />
+    )}
 
       <footer className="homepage-footer">
         <div className="footer-brand">
@@ -680,7 +672,7 @@ function App() {
               <span className="kazeb-logo-black fw-bold">Kaze</span>
               <span className="kazeb-logo-orange fw-bold">B</span>
             </a>
-            <p className="footer-description">{labels.footer_description}</p>
+            <p className="footer-description">{t("footer_description")}</p>
             <div className="footer-socials">
               <a
                 href="https://www.tiktok.com/@kazeb57?_r=1&_t=ZS-99CeOPSb12T"
@@ -775,7 +767,7 @@ function App() {
                     setFooterExpanded(next);
                   }}
                 >
-                  {labels.explore}
+                  {t("explore")}
                   <svg className="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
@@ -785,9 +777,9 @@ function App() {
                   id="footer-explore"
                 >
                   <ul className="list-unstyled footer-links">
-                    <li><a href="/listings/">{labels.browse_listings}</a></li>
-                    <li><a href="/faq/">{labels.faq}</a></li>
-                    <li><a href="/anti-scam/">{labels.safety}</a></li>
+                    <li><a href="/listings/">{t("browse_listings")}</a></li>
+                    <li><a href="/faq/">{t("faq")}</a></li>
+                    <li><a href="/anti-scam/">{t("safety")}</a></li>
                   </ul>
                 </div>
               </div>
@@ -805,7 +797,7 @@ function App() {
                     setFooterExpanded(next);
                   }}
                 >
-                  {labels.my_kazeb}
+                  {t("my_kazeb")}
                   <svg className="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
@@ -815,12 +807,12 @@ function App() {
                   id="footer-kazeb"
                 >
                   <ul className="list-unstyled footer-links">
-                    <li><a href="/accounts/login/">{labels.login}</a></li>
-                    <li><a href="/accounts/register/">{labels.register}</a></li>
-                    <li><a href="/listings/favorites/">{labels.favorites}</a></li>
-                    <li><a href="/listings/add/">{labels.add_listing}</a></li>
+                    <li><a href="/accounts/login/">{t("login")}</a></li>
+                    <li><a href="/accounts/register/">{t("register")}</a></li>
+                    <li><a href="/listings/favorites/">{t("favorites")}</a></li>
+                    <li><a href="/listings/add/">{t("add_listing")}</a></li>
                     {user.is_authenticated && (
-                      <li><a href="/listings/dashboard/">{labels.my_account}</a></li>
+                      <li><a href="/listings/dashboard/">{t("my_account")}</a></li>
                     )}
                   </ul>
                 </div>
@@ -839,7 +831,7 @@ function App() {
                     setFooterExpanded(next);
                   }}
                 >
-                  {labels.about_support}
+                  {t("about_support")}
                   <svg className="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
@@ -849,10 +841,10 @@ function App() {
                   id="footer-about"
                 >
                   <ul className="list-unstyled footer-links">
-                    <li><a href="/about/">{labels.about}</a></li>
-                    <li><a href="/contact/">{labels.contact}</a></li>
-                    <li><a href="/terms/">{labels.terms}</a></li>
-                    <li><a href="/privacy/">{labels.privacy}</a></li>
+                    <li><a href="/about/">{t("about")}</a></li>
+                    <li><a href="/contact/">{t("contact")}</a></li>
+                    <li><a href="/terms/">{t("terms")}</a></li>
+                    <li><a href="/privacy/">{t("privacy")}</a></li>
                   </ul>
                 </div>
               </div>
@@ -864,15 +856,15 @@ function App() {
           <div className="container">
             <div className="footer-bottom-content">
               <span className="footer-copyright">
-                © {new Date().getFullYear()} KazeB. All rights reserved.
+                © {new Date().getFullYear()} KazeB. {t("footer_all_rights_reserved")}
               </span>
               <div className="footer-bottom-links">
-                <a href="/terms/">{labels.terms}</a>
+                <a href="/terms/">{t("terms")}</a>
                 <span className="footer-separator">·</span>
-                <a href="/privacy/">{labels.privacy}</a>
+                <a href="/privacy/">{t("privacy")}</a>
               </div>
               <span className="footer-copyright">
-                © {new Date().getFullYear()} KazeB. {labels.footer_copyright}
+                © {new Date().getFullYear()} KazeB. {t("footer_copyright")}
               </span>
             </div>
           </div>
@@ -881,23 +873,23 @@ function App() {
       <nav className="mobile-bottom-nav d-lg-none" aria-label="Bottom navigation">
         <a href="/" className={pathname === "/" ? "active" : ""}>
           <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
-          <small>Ahabanza</small>
+          <small>{t("bottom_home")}</small>
         </a>
         <a href="/listings/" className={pathname.startsWith("/listings") ? "active" : ""}>
           <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <small>Ibicuruzwa</small>
+          <small>{t("bottom_listings")}</small>
         </a>
         <a href="/listings/add/" className={pathname === "/listings/add/" ? "active" : ""}>
           <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
-          <small>Ongeraho</small>
+          <small>{t("bottom_add_listing")}</small>
         </a>
         <a href="/messages/" className={pathname.startsWith("/messages") ? "active" : ""}>
           <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <small>Ubutumwa</small>
+          <small>{t("bottom_messages")}</small>
         </a>
         <a href="/accounts/profile/" className={pathname === "/accounts/profile/" ? "active" : ""}>
           <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></span>
-          <small>Konti</small>
+          <small>{t("bottom_account")}</small>
         </a>
       </nav>
     </>

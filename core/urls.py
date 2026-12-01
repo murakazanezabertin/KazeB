@@ -6,6 +6,7 @@ app_name = "core"
 
 urlpatterns = [
     path("api/home/", api.home_api, name="home_api"),
+    path("api/i18n/translations/", api.translations_api, name="translations_api"),
     path("api/csrf/", api.csrf_api, name="csrf_api"),
     path("admin-dashboard/", views.admin_dashboard_page, name="admin_dashboard"),
     path("accounts/profile/", views.account_profile_page, name="account_profile"),

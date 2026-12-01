@@ -5,6 +5,7 @@ from . import views
 app_name = "listings"
 
 urlpatterns = [
+    path("", views.browse, name="browse"),
     path("search/", views.search, name="search"),
     path("dashboard/", views.dashboard, name="dashboard"),
     path("favorites/", views.favorites, name="favorites"),

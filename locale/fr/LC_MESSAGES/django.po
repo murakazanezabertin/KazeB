@@ -622,7 +622,7 @@ msgstr "Partager sur Telegram"
 msgid "Sangiza kuri WhatsApp"
 msgstr "Partager sur WhatsApp"
 
-msgid "Shakisha"
+msgid "Search"
 msgstr "Rechercher"
 
 msgid "Shakisha ukurikije aho biherereye..."
@@ -1006,7 +1006,7 @@ msgstr "Cette annonce a été retirée par un modérateur."
 msgid "This listing is hidden by a moderator and cannot be reactivated here."
 msgstr "Cette annonce est masquée par un modérateur et ne peut pas être réactivée ici."
 
-msgid "Shakisha"
+msgid "Explore"
 msgstr "Explorer"
 
 msgid "KazeB yanjye"
@@ -1023,3 +1023,15 @@ msgstr "Un endroit simple pour dÃ©couvrir, acheter et vendre des produits."
 
 msgid "Uburenganzira bwose bya KazeB."
 msgstr "Tous droits rÃ©servÃ©s."
+
+msgid "Unable to load listings."
+msgstr "Impossible de charger les annonces."
+
+msgid "Unable to load this listing."
+msgstr "Impossible de charger cette annonce."
+
+msgid "Unable to update favourites."
+msgstr "Impossible de mettre à jour les favoris."
+
+msgid "Unable to load this seller."
+msgstr "Impossible de charger ce vendeur."

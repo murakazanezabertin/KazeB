@@ -9,6 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 
 from chat.models import Message
+from core.views import _render_react_app
 from .forms import ListingForm, ListingSearchForm
 from .image_uploads import (
     cleanup_uploaded_listing_images,
@@ -413,3 +414,13 @@ def dashboard(request):
             "unread_count": unread_count,
         },
     )
+
+
+def browse(request):
+    """The listings browse page: React-powered marketplace shell.
+
+    Django serves the React app bundle; React's App router renders the
+    Marketplace component for /listings/. Direct URL entry and refresh
+    both work because Django always serves the shell for this path.
+    """
+    return _render_react_app(request, "Listings · KazeB", noindex=False)

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n category_extras %}
 
-{% block title %}{% if category %}{% category_name category %}{% else %}{% trans "Shakisha" %}{% endif %} · KazeB{% endblock %}
+{% block title %}{% if category %}{% category_name category %}{% else %}{% trans "Explore" %}{% endif %} · KazeB{% endblock %}
 
 {% block content %}
 <h1 class="h3 mb-3">{% if category %}{% category_name category %}{% else %}{% trans "Ibicuruzwa byose" %}{% endif %}</h1>
@@ -32,7 +32,7 @@
     </select>
   </div>
   <div class="col-6 col-md-1">
-    <button type="submit" class="btn btn-brand w-100">{% trans "Shakisha" %}</button>
+    <button type="submit" class="btn btn-brand w-100">{% trans "Search" %}</button>
   </div>
 </form>
 

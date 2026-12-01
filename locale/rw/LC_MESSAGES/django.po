@@ -622,8 +622,8 @@ msgstr "Sangiza kuri Telegram"
 msgid "Sangiza kuri WhatsApp"
 msgstr "Sangiza kuri WhatsApp"
 
-msgid "Shakisha"
-msgstr "Shakisha"
+msgid "Explore"
+msgstr "Gucuruza"
 
 msgid "Shakisha ukurikije aho biherereye..."
 msgstr "Shakisha ukurikije aho biherereye..."
@@ -916,7 +916,7 @@ msgstr "Iki gicuruzwa cyakuwe ku rubuga n'ushinzwe kurugenzura."
 msgid "This listing is hidden by a moderator and cannot be reactivated here."
 msgstr "Iki gicuruzwa cyahishwe n'ushinzwe kugenzura urubuga kandi ntushobora kongera kukigaragaza hano."
 
-msgid "Shakisha"
+msgid "Search"
 msgstr "Shakisha"
 
 msgid "KazeB yanjye"
@@ -933,3 +933,15 @@ msgstr "Icyiciro cyiza kugorora, kugura n'ukurisha ibicuruzwa."
 
 msgid "Uburenganzira bwose bya KazeB."
 msgstr "Uburenganzira bwose bya KazeB."
+
+msgid "Unable to load listings."
+msgstr "Ntabyo gucurura ibicuruzwa."
+
+msgid "Unable to load this listing."
+msgstr "Ntabyo gucurura iki gicuruzwa."
+
+msgid "Unable to update favourites."
+msgstr "Ntabyo kurindura ibya kwibuka."
+
+msgid "Unable to load this seller."
+msgstr "Ntabyo gucurura ucuruza mwe."

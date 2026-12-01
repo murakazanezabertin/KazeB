@@ -79,6 +79,26 @@ export interface HomepageData {
     edit_listing: string;
     delete_listing: string;
     share_listing: string;
+    error_load_listings: string;
+    error_load_listing: string;
+    error_update_favorites: string;
+    error_load_seller: string;
+    drawer_home: string;
+    drawer_profile: string;
+    drawer_about: string;
+    drawer_faq: string;
+    drawer_terms: string;
+    drawer_login: string;
+    nav_all_listings: string;
+    bottom_home: string;
+    bottom_listings: string;
+    bottom_add_listing: string;
+    bottom_messages: string;
+    bottom_account: string;
+    verify_status: string;
+    verify_code_label: string;
+    verify_button: string;
+    footer_all_rights_reserved: string;
   };
   user: {
     is_authenticated: boolean;
@@ -487,6 +507,14 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
 
 export function getHomepage(): Promise<HomepageData> {
   return apiRequest<HomepageData>("/api/home/");
+}
+
+export interface TranslationsData {
+  labels: Record<string, string>;
+}
+
+export function getTranslations(): Promise<TranslationsData> {
+  return apiRequest<TranslationsData>("/api/i18n/translations/");
 }
 
 export function getListings(query: URLSearchParams): Promise<ListingBrowseData> {

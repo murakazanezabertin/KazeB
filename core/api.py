@@ -139,6 +139,118 @@ class HomepageSerializer(serializers.Serializer):
     recent_listings = HomepageListingSerializer(many=True)
 
 
+def _build_labels():
+    """Centralized translation dictionary for all frontend UI strings.
+
+    Every key maps to a gettext() call so Django's .po files provide
+    translations for rw, en, and fr. This is the single source of truth
+    for all user-facing strings consumed by the React frontend.
+    """
+    return {
+        "home": _("Ahabanza"),
+        "welcome_prefix": _("Murakaza neza kuri"),
+        "hero_title_line_1": _("Bona umuguzi"),
+        "hero_title_line_2": _("cyangwa"),
+        "hero_title_line_3": _("umugurisha"),
+        "hero_title_line_4": _("vuba kandi"),
+        "hero_title_line_5": _("byoroshye."),
+        "hero_buyer_cta": _("Shaka umuguzi nonaha"),
+        "hero_seller_cta": _("Shaka umugurisha nonaha"),
+        "brand_tagline": _("Gura no kugurisha byoroshye!"),
+        "add_listing": _("Ongeraho igicuruzwa"),
+        "search_placeholder": _("Shakisha ukurikije aho biherereye..."),
+        "search": _("Search"),
+        "login": _("Injira"),
+        "register": _("Iyandikishe"),
+        "my_account": _("Konti yanjye"),
+        "account": _("Umwirondoro wanjye"),
+        "favorites": _("Ibya kwibuka"),
+        "messages": _("Ubutumwa"),
+        "categories": _("Shakisha ukurikije ubwoko"),
+        "recent_listings": _("Ibiherutse kwandikwa"),
+        "about": _("Abo turi bo"),
+        "faq": _("Ibibazo bikunze kubazwa"),
+        "safety": _("Kwirinda uburiganya"),
+        "terms": _("Amabwiriza"),
+        "privacy": _("Ibanga"),
+        "contact": _("Twandikire"),
+        "follow": _("Dukurikire kuri"),
+        "footer_tagline": _("Ikiraro gihuza abaguzi n'abagurisha"),
+        "explore": _("Explore"),
+        "my_kazeb": _("KazeB yanjye"),
+        "about_support": _("Abo turi bo n'ubufasha"),
+        "browse_listings": _("Shakisha ibicuruzwa"),
+        "change_language": _("Hindura Ururimi"),
+        "sign_out": _("Sohoka"),
+        "footer_description": _("Icyiciro cyiza kugorora, kugura n'ukurisha ibicuruzwa."),
+        "footer_copyright": _("Uburenganzira bwose bya KazeB."),
+        "empty_image": _("Nta foto ihari"),
+        "empty_categories": _("Nta bwoko burahari."),
+        "page_not_found": _("Urupapuro ntirwabashije kuboneka."),
+        "loading": _("Birimo gutegurwa..."),
+        "all_listings": _("Ibicuruzwa byose"),
+        "all_conditions": _("Uko bimeze: byose"),
+        "new_condition": _("Gishya"),
+        "used_condition": _("Gikoreshejwe"),
+        "newest": _("Bishya mbere"),
+        "oldest": _("Bishaje mbere"),
+        "most_viewed": _("Abarebye benshi"),
+        "all_prices": _("Igiciro: byose"),
+        "lowest_price": _("Igiciro: gito mbere"),
+        "highest_price": _("Igiciro: kinini mbere"),
+        "previous_page": _("Ibibanziriza"),
+        "next_page": _("Ibikurikira"),
+        "no_results": _("Nta gicuruzwa gihuye n'ushaka."),
+        "listing_views": _("Abarebye"),
+        "no_reviews": _("Nta busuzumire burahari"),
+        "posted_by": _("Yashyizweho na"),
+        "phone_verified": _("Numero yemejwe"),
+        "save_favorite": _("Bika ku bya kwibuka"),
+        "saved_favorite": _("Ku bya kwibuka"),
+        "report_listing": _("Tanga raporo kuri iki gicuruzwa"),
+        "contact_seller": _("Vugana n'ucuruza"),
+        "send_message": _("Ohereza ubutumwa kuri KazeB"),
+        "login_to_message": _("Injira kugira ngo uvugane n'ucuruza"),
+        "whatsapp_seller": _("Vugana n'ucuruza kuri WhatsApp"),
+        "copy_listing_link": _("Koporora umurongo"),
+        "copy_phone": _("Koporora numero ya telefone"),
+        "call_seller": _("Hamagara"),
+        "joined_kazeb": _("Yinjiye kuri KazeB"),
+        "seller_listing_count": _("Ibicuruzwa biri ku isoko"),
+        "seller_bio": _("Ibyo umucuruzi yivugaho"),
+        "no_seller_bio": _("Uyu mucuruzi ntiyashyizeho ibisobanuro."),
+        "seller_listings": _("Ibicuruzwa by'uyu mucuruzi"),
+        "no_seller_listings": _("Uyu mucuruzi nta gicuruzwa kiri ku isoko afite ubu."),
+        "no_contact_options": _("Uyu mucuruzi nta buryo bwo kuvugana na we yashyize ahagaragara."),
+        "edit_listing": _("Hindura"),
+        "delete_listing": _("Siba"),
+        "share_listing": _("Sangiza abandi icyo ugurisha"),
+        # Additional keys for strings previously hardcoded in React components.
+        "drawer_home": _("Ahabanza"),
+        "drawer_profile": _("Umwirondoro wanjye"),
+        "drawer_about": _("Abo turi bo"),
+        "drawer_faq": _("Ibibazo bikunze kubazwa"),
+        "drawer_terms": _("Amabwiriza"),
+        "drawer_login": _("Injira"),
+        "nav_all_listings": _("Ibicuruzwa byose"),
+        "bottom_home": _("Ahabanza"),
+        "bottom_listings": _("Shakisha ibicuruzwa"),
+        "bottom_add_listing": _("Ongeraho igicuruzwa"),
+        "bottom_messages": _("Ubutumwa"),
+        "bottom_account": _("Umwirondoro wanjye"),
+        "footer_all_rights_reserved": _("Uburenganzira bwose bya KazeB."),
+        # Error messages
+        "error_load_listings": _("Unable to load listings."),
+        "error_load_listing": _("Unable to load this listing."),
+        "error_update_favorites": _("Unable to update favourites."),
+        "error_load_seller": _("Unable to load this seller."),
+        # Auth verification fallbacks
+        "verify_status": _("Emeza imeli"),
+        "verify_code_label": _("Kode ya 6 inyuguti"),
+        "verify_button": _("Emeza"),
+    }
+
+
 def _homepage_payload(request):
     categories = []
     for category in Category.objects.all():
@@ -188,86 +300,7 @@ def _homepage_payload(request):
     is_authenticated = request.user.is_authenticated
     return {
         "language": (get_language() or "rw").split("-")[0],
-        "labels": {
-            "home": _("Ahabanza"),
-            "welcome_prefix": _("Murakaza neza kuri"),
-            "hero_title_line_1": _("Bona umuguzi"),
-            "hero_title_line_2": _("cyangwa"),
-            "hero_title_line_3": _("umugurisha"),
-            "hero_title_line_4": _("vuba kandi"),
-            "hero_title_line_5": _("byoroshye."),
-            "hero_buyer_cta": _("Shaka umuguzi nonaha"),
-            "hero_seller_cta": _("Shaka umugurisha nonaha"),
-            "brand_tagline": _("Gura no kugurisha byoroshye!"),
-            "add_listing": _("Ongeraho igicuruzwa"),
-            "search_placeholder": _("Shakisha ukurikije aho biherereye..."),
-            "search": _("Shakisha"),
-            "login": _("Injira"),
-            "register": _("Iyandikishe"),
-            "my_account": _("Konti yanjye"),
-            "account": _("Umwirondoro wanjye"),
-            "favorites": _("Ibya kwibuka"),
-            "messages": _("Ubutumwa"),
-            "categories": _("Shakisha ukurikije ubwoko"),
-            "recent_listings": _("Ibiherutse kwandikwa"),
-            "about": _("Abo turi bo"),
-            "faq": _("Ibibazo bikunze kubazwa"),
-            "safety": _("Kwirinda uburiganya"),
-            "terms": _("Amabwiriza"),
-            "privacy": _("Ibanga"),
-            "contact": _("Twandikire"),
-            "follow": _("Dukurikire kuri"),
-            "footer_tagline": _("Ikiraro gihuza abaguzi n'abagurisha"),
-            "explore": _("Shakisha"),
-            "my_kazeb": _("KazeB yanjye"),
-            "about_support": _("Abo turi bo n'ubufasha"),
-            "browse_listings": _("Shakisha ibicuruzwa"),
-            "change_language": _("Hindura Ururimi"),
-            "sign_out": _("Sohoka"),
-            "footer_description": _("Icyiciro cyiza kugorora, kugura n'ukurisha ibicuruzwa."),
-            "footer_copyright": _("Uburenganzira bwose bya KazeB."),
-            "empty_image": _("Nta foto ihari"),
-            "empty_categories": _("Nta bwoko burahari."),
-            "page_not_found": _("Urupapuro ntirwabashije kuboneka."),
-            "loading": _("Birimo gutegurwa..."),
-            "all_listings": _("Ibicuruzwa byose"),
-            "all_conditions": _("Uko bimeze: byose"),
-            "new_condition": _("Gishya"),
-            "used_condition": _("Gikoreshejwe"),
-            "newest": _("Bishya mbere"),
-            "oldest": _("Bishaje mbere"),
-            "most_viewed": _("Abarebye benshi"),
-            "all_prices": _("Igiciro: byose"),
-            "lowest_price": _("Igiciro: gito mbere"),
-            "highest_price": _("Igiciro: kinini mbere"),
-            "previous_page": _("Ibibanziriza"),
-            "next_page": _("Ibikurikira"),
-            "no_results": _("Nta gicuruzwa gihuye n'ushaka."),
-            "listing_views": _("Abarebye"),
-            "no_reviews": _("Nta busuzumire burahari"),
-            "posted_by": _("Yashyizweho na"),
-            "phone_verified": _("Numero yemejwe"),
-            "save_favorite": _("Bika ku bya kwibuka"),
-            "saved_favorite": _("Ku bya kwibuka"),
-            "report_listing": _("Tanga raporo kuri iki gicuruzwa"),
-            "contact_seller": _("Vugana n'ucuruza"),
-            "send_message": _("Ohereza ubutumwa kuri KazeB"),
-            "login_to_message": _("Injira kugira ngo uvugane n'ucuruza"),
-            "whatsapp_seller": _("Vugana n'ucuruza kuri WhatsApp"),
-            "copy_listing_link": _("Koporora umurongo"),
-            "copy_phone": _("Koporora numero ya telefone"),
-            "call_seller": _("Hamagara"),
-            "joined_kazeb": _("Yinjiye kuri KazeB"),
-            "seller_listing_count": _("Ibicuruzwa biri ku isoko"),
-            "seller_bio": _("Ibyo umucuruzi yivugaho"),
-            "no_seller_bio": _("Uyu mucuruzi ntiyashyizeho ibisobanuro."),
-            "seller_listings": _("Ibicuruzwa by'uyu mucuruzi"),
-            "no_seller_listings": _("Uyu mucuruzi nta gicuruzwa kiri ku isoko afite ubu."),
-            "no_contact_options": _("Uyu mucuruzi nta buryo bwo kuvugana na we yashyize ahagaragara."),
-            "edit_listing": _("Hindura"),
-            "delete_listing": _("Siba"),
-            "share_listing": _("Sangiza abandi icyo ugurisha"),
-        },
+        "labels": _build_labels(),
         "user": {
             "is_authenticated": is_authenticated,
             "unread_message_count": (
@@ -298,3 +331,16 @@ def csrf_api(request):
     response = Response({"csrfToken": get_token(request)})
     response["Cache-Control"] = "no-store"
     return response
+
+
+@api_view(["GET"])
+@authentication_classes([SessionAuthentication])
+@permission_classes([AllowAny])
+def translations_api(request):
+    """Return all frontend UI translations as a flat JSON dictionary.
+
+    Small payload (~70 strings) -- intentionally does NOT include
+    homepage data (categories, recent listings) so language switching
+    never has to re-fetch the entire homepage.
+    """
+    return Response({"labels": _build_labels()}, headers={"Cache-Control": "private, no-store"})
